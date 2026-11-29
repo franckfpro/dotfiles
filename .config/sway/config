@@ -49,24 +49,33 @@ bindsym $mod+h focus left
 bindsym $mod+j focus down
 bindsym $mod+k focus up
 bindsym $mod+l focus right
-bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -10%
 bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
 bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +10%
+#bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+#bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+workspace_auto_back_and_forth yes
+default_border pixel
+hide_edge_borders smart
+exec nm-applet
+exec xfce4-power-manager
+exec --no-startup-id sleep  1s && swaymsg "workspace ranger"   && foot ranger
+exec --no-startup-id sleep 15s && swaymsg "workspace rss"      && foot newsboat
+exec --no-startup-id sleep 10s && swaymsg "workspace obsidian" && flatpak run md.obsidian.Obsidian
 input type:keyboard {
     xkb_layout fr
 }
 input type:touchpad {
     tap enabled
-    natural_scroll enabled
 }
 bar {
     position top
     status_command i3status
-# https://man.archlinux.org/man/sway-bar.5
-    #status_command while date +'%Y-%m-%d %a %H:%M'; do sleep 60; done
+    workspace_min_width 50
+    separator_symbol " - "
+    # https://man.archlinux.org/man/sway-bar.5
+    # status_command while date +'%Y-%m-%d %a %H:%M'; do sleep 60; done
     colors {
         statusline #ffffff
         background #323232

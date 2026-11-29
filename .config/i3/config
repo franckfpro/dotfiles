@@ -44,7 +44,7 @@ bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT
 default_border pixel
 exec --no-startup-id nm-applet
 exec --no-startup-id sleep  1s && i3-msg "workspace ranger"   && xfce4-terminal -x ranger
-exec --no-startup-id sleep 15s && i3-msg "workspace rss"      && flatpak run io.gitlab.news_flash.NewsFlash
+exec --no-startup-id sleep 15s && i3-msg "workspace rss"      && xfce4-terminal -x newsboat
 exec --no-startup-id sleep 10s && i3-msg "workspace obsidian" && flatpak run md.obsidian.Obsidian
 exec --no-startup-id xfce4-power-manager
 exec --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Tapping Enabled" 1
