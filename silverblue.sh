@@ -66,5 +66,5 @@ rpm-ostree upgrade
 reboot
 rpm-ostree install --assumeyes https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 reboot
-rpm-ostree install --assumeyes neovim ranger mpv sway libavcodec-freeworld
+rpm-ostree install --assumeyes neovim ranger mpv sway wofi wl-clipboard libavcodec-freeworld
 

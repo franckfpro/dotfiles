@@ -31,7 +31,7 @@ bindsym $mod+Shift+egrave move container to workspace number $ws7
 bindsym $mod+Shift+underscore move container to workspace number $ws8
 bindsym $mod+Shift+ccedilla move container to workspace number $ws9
 bindsym $mod+Shift+agrave move container to workspace number $ws0
-bindsym $mod+Return exec foot
+bindsym $mod+Return exec xfce4-terminal
 bindsym $mod+Shift+A kill
 bindsym $mod+Shift+Tab move container to workspace next
 bindsym $mod+Shift+c reload
@@ -60,9 +60,9 @@ default_border pixel
 hide_edge_borders smart
 exec nm-applet
 exec xfce4-power-manager
-exec --no-startup-id sleep  1s && swaymsg "workspace ranger"   && foot ranger
-exec --no-startup-id sleep 15s && swaymsg "workspace rss"      && foot newsboat
-exec --no-startup-id sleep 10s && swaymsg "workspace obsidian" && flatpak run md.obsidian.Obsidian
+exec sleep  1s && swaymsg "workspace ranger"   && xfce4-terminal -x ranger
+exec sleep 15s && swaymsg "workspace rss"      && xfce4-terminal -x newsboat
+exec sleep 10s && swaymsg "workspace obsidian" && flatpak run md.obsidian.Obsidian
 input type:keyboard {
     xkb_layout fr
 }
