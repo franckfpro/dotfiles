@@ -55,14 +55,15 @@ bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
 bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +10%
 #bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 #bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86PowerOff exec systemctl poweroff
 workspace_auto_back_and_forth yes
 default_border pixel
 hide_edge_borders smart
 exec nm-applet
 exec xfce4-power-manager
-exec sleep  1s && swaymsg "workspace ranger"   && xfce4-terminal -x ranger
-exec sleep 15s && swaymsg "workspace rss"      && xfce4-terminal -x newsboat
-exec sleep 10s && swaymsg "workspace obsidian" && flatpak run md.obsidian.Obsidian
+exec sleep  1s && swaymsg "workspace 1" && xfce4-terminal -x ranger
+exec sleep 15s && swaymsg "workspace 2" && xfce4-terminal -x newsboat
+exec sleep 10s && swaymsg "workspace 3" && flatpak run md.obsidian.Obsidian
 input type:keyboard {
     xkb_layout fr
 }
