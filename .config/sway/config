@@ -73,13 +73,7 @@ input type:touchpad {
 bar {
     position top
     status_command i3status
+    #status_command python3 ~/.config/sway/status.py
     workspace_min_width 50
     separator_symbol " - "
-    # https://man.archlinux.org/man/sway-bar.5
-    # status_command while date +'%Y-%m-%d %a %H:%M'; do sleep 60; done
-    colors {
-        statusline #ffffff
-        background #323232
-        inactive_workspace #32323200 #32323200 #5c5c5c
-    }
 }
